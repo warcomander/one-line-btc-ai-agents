@@ -27,6 +27,8 @@ def main() -> None:
     text = ENTRY.strip()
     if "\n" in text or "\r" in text:
         raise SystemExit("entry must be a single line")
+    if text.count(".") != 1 or not text.endswith("."):
+        raise SystemExit("entry must be exactly one sentence")
     if not 1 <= len(text) <= 280:
         raise SystemExit(f"entry length {len(text)} is outside 1-280 characters")
     os.makedirs("/output", exist_ok=True)
